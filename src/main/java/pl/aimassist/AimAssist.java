@@ -1,6 +1,7 @@
-package pl.shieldbreaker;
+package pl.aimassist;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
@@ -9,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -24,7 +26,7 @@ import java.util.List;
  * Korekta jest liczona w KAŻDEJ KLATCE (nie raz na tick), z uwzględnieniem czasu klatki,
  * dzięki czemu ruch celownika jest płynny i nie drga.
  */
-final class AimAssist {
+public class AimAssist implements ClientModInitializer {
 
 	// ===== Ustawienia =====
 	/** Domyślny klawisz włączania/wyłączania (zmienisz w Opcje > Sterowanie). */
@@ -60,11 +62,16 @@ final class AimAssist {
 	private static long lastDebugNanos = 0L;
 	private static int lastCandidates = 0;
 
-	private AimAssist() {}
+	@Override
+	public void onInitializeClient() {
+		KeyMapping.Category category = KeyMapping.Category.register(
+				Identifier.fromNamespaceAndPath("aimassist", "main"));
+		init(category);
+	}
 
-	static void init(KeyMapping.Category category) {
+	private static void init(KeyMapping.Category category) {
 		toggleKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-				"key.shieldbreaker.aim_toggle",
+				"key.aimassist.toggle",
 				InputConstants.Type.KEYSYM,
 				TOGGLE_KEY,
 				category));
@@ -81,7 +88,7 @@ final class AimAssist {
 		while (toggleKey.consumeClick()) {
 			enabled = !enabled;
 			player.displayClientMessage(
-					Component.translatable(enabled ? "shieldbreaker.aim_on" : "shieldbreaker.aim_off"), true);
+					Component.translatable(enabled ? "aimassist.on" : "aimassist.off"), true);
 		}
 	}
 

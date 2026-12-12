@@ -1,18 +1,18 @@
 {
 	"schemaVersion": 1,
-	"id": "shieldbreaker",
+	"id": "aimassist",
 	"version": "${version}",
-	"name": "Shield Breaker + Aim Assist",
-	"description": "Automatyczne zbijanie tarczy oraz aim assist do treningu w singleplayerze.",
+	"name": "Aim Assist",
+	"description": "Płynny aim assist: delikatnie naprowadza celownik poziomo na wroga w pobliżu, gdy trzymasz miecz.",
 	"authors": [
 		"Ty"
 	],
 	"license": "CC0-1.0",
-	"icon": "assets/shieldbreaker/icon.png",
+	"icon": "assets/aimassist/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"client": [
-			"pl.shieldbreaker.ShieldBreakerClient"
+			"pl.aimassist.AimAssist"
 		]
 	},
 	"depends": {

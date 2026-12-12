@@ -26,7 +26,7 @@ jobs:
       - name: upload artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ShieldBreaker
+          name: AimAssist
           path: build/libs/*.jar
       - name: publish release
         if: github.ref == 'refs/heads/main'
@@ -34,4 +34,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest build/libs/shieldbreaker-*.jar --title "Shield Breaker (1.21.11)" --notes "Automatyczna wersja z ostatniego commita. Wrzuć .jar do .minecraft/mods razem z Fabric API."
+          gh release create latest build/libs/aimassist-*.jar --title "Aim Assist (1.21.11)" --notes "Automatyczna wersja z ostatniego commita. Wrzuć .jar do .minecraft/mods razem z Fabric API."
