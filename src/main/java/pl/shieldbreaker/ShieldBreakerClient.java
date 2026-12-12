@@ -64,6 +64,8 @@ public class ShieldBreakerClient implements ClientModInitializer {
 				category));
 
 		ClientTickEvents.END_CLIENT_TICK.register(ShieldBreakerClient::onTick);
+
+		AimAssist.init(category);
 	}
 
 	private static void onTick(Minecraft mc) {

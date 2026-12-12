@@ -2,14 +2,18 @@
 	"schemaVersion": 1,
 	"id": "shieldbreaker",
 	"version": "${version}",
-	"name": "Shield Breaker",
-	"description": "Automatycznie zbija tarczę: gdy celujesz w gracza, który się zasłania, przełącza na siekierę, uderza i wraca do poprzedniego slotu.",
-	"authors": ["Ty"],
+	"name": "Shield Breaker + Aim Assist",
+	"description": "Automatyczne zbijanie tarczy oraz aim assist do treningu w singleplayerze.",
+	"authors": [
+		"Ty"
+	],
 	"license": "CC0-1.0",
 	"icon": "assets/shieldbreaker/icon.png",
 	"environment": "client",
 	"entrypoints": {
-		"client": ["pl.shieldbreaker.ShieldBreakerClient"]
+		"client": [
+			"pl.shieldbreaker.ShieldBreakerClient"
+		]
 	},
 	"depends": {
 		"fabricloader": ">=0.15.0",
