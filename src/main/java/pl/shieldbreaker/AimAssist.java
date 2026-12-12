@@ -7,6 +7,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -31,6 +32,8 @@ final class AimAssist {
 	private static final boolean SINGLEPLAYER_ONLY = false;
 	/** Naprowadzanie działa tylko, gdy trzymasz przycisk ataku. */
 	private static final boolean ONLY_WHILE_ATTACKING = true;
+	/** Naprowadzanie działa tylko, gdy w ręce trzymasz miecz. */
+	private static final boolean ONLY_WITH_SWORD = true;
 	/** Maksymalny zasięg szukania celu (w blokach). */
 	private static final double RANGE = 4.5;
 	/** Połowa kąta stożka wokół celownika, w którym szukamy celu (w stopniach). */
@@ -70,6 +73,7 @@ final class AimAssist {
 		if (!enabled || mc.screen != null || player.isSpectator() || !player.isAlive()) return;
 		if (SINGLEPLAYER_ONLY && !mc.hasSingleplayerServer()) return;
 		if (ONLY_WHILE_ATTACKING && !mc.options.keyAttack.isDown()) return;
+		if (ONLY_WITH_SWORD && !player.getMainHandItem().is(ItemTags.SWORDS)) return;
 
 		LivingEntity target = findTarget(mc, player);
 		if (target == null) return;
