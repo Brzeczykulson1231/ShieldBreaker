@@ -4,7 +4,7 @@
 	"shieldbreaker.on": "§aShield breaker: ON",
 	"shieldbreaker.off": "§cShield breaker: OFF",
 	"shieldbreaker.no_axe": "§eNo axe in your hotbar!",
-	"key.shieldbreaker.aim_toggle": "Toggle aim assist (singleplayer)",
+	"key.shieldbreaker.aim_toggle": "Toggle aim assist ",
 	"shieldbreaker.aim_on": "§aAim assist: ON",
 	"shieldbreaker.aim_off": "§cAim assist: OFF"
 }

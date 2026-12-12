@@ -27,8 +27,8 @@ final class AimAssist {
 	private static final int TOGGLE_KEY = GLFW.GLFW_KEY_N;
 	/** Czy mod ma być włączony od razu po wejściu do gry. */
 	private static final boolean ENABLED_BY_DEFAULT = false;
-	/** Działa tylko w singleplayerze (świat lokalny). Ustaw false, żeby działał też na Twoim własnym serwerze. */
-	private static final boolean SINGLEPLAYER_ONLY = true;
+	/** true = działa tylko w singleplayerze, false = także na serwerach (używaj tylko na własnym serwerze). */
+	private static final boolean SINGLEPLAYER_ONLY = false;
 	/** Naprowadzanie działa tylko, gdy trzymasz przycisk ataku. */
 	private static final boolean ONLY_WHILE_ATTACKING = true;
 	/** Maksymalny zasięg szukania celu (w blokach). */

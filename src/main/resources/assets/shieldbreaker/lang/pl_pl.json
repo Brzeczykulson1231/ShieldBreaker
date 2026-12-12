@@ -4,7 +4,7 @@
 	"shieldbreaker.on": "§aZbijanie tarczy: WŁĄCZONE",
 	"shieldbreaker.off": "§cZbijanie tarczy: WYŁĄCZONE",
 	"shieldbreaker.no_axe": "§eBrak siekiery na pasku szybkiego wyboru!",
-	"key.shieldbreaker.aim_toggle": "Włącz/wyłącz aim assist (singleplayer)",
+	"key.shieldbreaker.aim_toggle": "Włącz/wyłącz aim assist ",
 	"shieldbreaker.aim_on": "§aAim assist: WŁĄCZONY",
 	"shieldbreaker.aim_off": "§cAim assist: WYŁĄCZONY"
 }

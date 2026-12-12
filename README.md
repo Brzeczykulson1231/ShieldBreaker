@@ -19,7 +19,7 @@ gradlew.bat build
 ./gradlew build
 ```
 
-Gotowy plik: `build/libs/shieldbreaker-1.1.0.jar`.
+Gotowy plik: `build/libs/shieldbreaker-1.2.0.jar`.
 
 Bez instalowania czegokolwiek: wrzuć folder do repozytorium na GitHubie – workflow
 `.github/workflows/build.yml` zbuduje mod sam, a .jar pobierzesz z zakładki *Actions → Artifacts*.
@@ -27,7 +27,7 @@ Bez instalowania czegokolwiek: wrzuć folder do repozytorium na GitHubie – wor
 ## Instalacja
 
 1. Zainstaluj **Fabric Loader** (dowolny od 0.15.0 w górę) dla 1.21.11.
-2. Do folderu `.minecraft/mods` wrzuć `shieldbreaker-1.1.0.jar` oraz **Fabric API** dla 1.21.11.
+2. Do folderu `.minecraft/mods` wrzuć `shieldbreaker-1.2.0.jar` oraz **Fabric API** dla 1.21.11.
 
 ## Ustawienia
 
@@ -47,5 +47,5 @@ Uwaga: na większości serwerów to jest traktowane jak cheat i antycheat może 
 ## Aim assist (singleplayer)
 
 Klawisz **N** włącza/wyłącza. Gdy trzymasz przycisk ataku, celownik jest delikatnie naprowadzany na najbliższą
-istotę w małym stożku wokół celownika. Domyślnie działa **tylko w singleplayerze**.
+istotę w małym stożku wokół celownika. Działa też na serwerach multiplayer (na własnym serwerze). Żeby ograniczyć do singleplayera, ustaw `SINGLEPLAYER_ONLY = true` w `AimAssist.java`.
 Ustawienia (siła, zasięg, kąt) są na górze pliku `src/main/java/pl/shieldbreaker/AimAssist.java`.
