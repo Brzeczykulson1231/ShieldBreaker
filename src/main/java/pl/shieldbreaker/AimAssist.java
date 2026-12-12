@@ -31,8 +31,12 @@ final class AimAssist {
 	private static final boolean ENABLED_BY_DEFAULT = false;
 	/** true = działa tylko w singleplayerze, false = także na serwerach (używaj tylko na własnym serwerze). */
 	private static final boolean SINGLEPLAYER_ONLY = false;
-	/** Naprowadzanie działa tylko, gdy trzymasz przycisk ataku. */
-	private static final boolean ONLY_WHILE_ATTACKING = true;
+	/** true = naprowadza tylko, gdy trzymasz przycisk ataku; false = cały czas, gdy wróg jest blisko celownika. */
+	private static final boolean ONLY_WHILE_ATTACKING = false;
+	/** Czy korygować też góra/dół. false = tylko poziomo (obrót w lewo/prawo). */
+	private static final boolean PITCH_ASSIST = false;
+	/** Poniżej tej różnicy kąta (w stopniach) nie korygujemy, żeby celownik nie drgał. */
+	private static final float DEAD_ZONE_DEGREES = 0.4f;
 	/** Naprowadzanie działa tylko, gdy w ręce trzymasz miecz. */
 	private static final boolean ONLY_WITH_SWORD = true;
 	/** Maksymalny zasięg szukania celu (w blokach). */
@@ -40,14 +44,14 @@ final class AimAssist {
 	/** Połowa kąta stożka wokół celownika, w którym szukamy celu (w stopniach). */
 	private static final float FOV_DEGREES = 30f;
 	/** Siła naprowadzania: jaka część różnicy kąta jest korygowana w jednym ticku (0.0 - 1.0). */
-	private static final float STRENGTH = 0.18f;
+	private static final float STRENGTH = 0.08f;
 	/** Maksymalna korekta kąta w jednym ticku (w stopniach). */
-	private static final float MAX_STEP_DEGREES = 6f;
+	private static final float MAX_STEP_DEGREES = 3f;
 	/** Czy celować tylko w cele widoczne (bez ścian pomiędzy). */
 	private static final boolean REQUIRE_LINE_OF_SIGHT = true;
 
 	/** Wyświetla nad paskiem powód, dlaczego aim assist działa lub nie (do diagnozy). */
-	private static final boolean DEBUG = true;
+	private static final boolean DEBUG = false;
 
 	private static KeyMapping toggleKey;
 	private static int debugCooldown = 0;
@@ -107,8 +111,10 @@ final class AimAssist {
 		float deltaYaw = Mth.wrapDegrees(targetYaw - player.getYRot());
 		float deltaPitch = targetPitch - player.getXRot();
 
-		float stepYaw = Mth.clamp(deltaYaw * STRENGTH, -MAX_STEP_DEGREES, MAX_STEP_DEGREES);
-		float stepPitch = Mth.clamp(deltaPitch * STRENGTH, -MAX_STEP_DEGREES, MAX_STEP_DEGREES);
+		float stepYaw = Math.abs(deltaYaw) < DEAD_ZONE_DEGREES ? 0f
+				: Mth.clamp(deltaYaw * STRENGTH, -MAX_STEP_DEGREES, MAX_STEP_DEGREES);
+		float stepPitch = !PITCH_ASSIST || Math.abs(deltaPitch) < DEAD_ZONE_DEGREES ? 0f
+				: Mth.clamp(deltaPitch * STRENGTH, -MAX_STEP_DEGREES, MAX_STEP_DEGREES);
 
 		debug(player, "naprowadzam na " + target.getName().getString()
 				+ " dYaw=" + Math.round(deltaYaw) + " dPitch=" + Math.round(deltaPitch));
