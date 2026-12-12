@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
@@ -45,7 +46,12 @@ final class AimAssist {
 	/** Czy celować tylko w cele widoczne (bez ścian pomiędzy). */
 	private static final boolean REQUIRE_LINE_OF_SIGHT = true;
 
+	/** Wyświetla nad paskiem powód, dlaczego aim assist działa lub nie (do diagnozy). */
+	private static final boolean DEBUG = true;
+
 	private static KeyMapping toggleKey;
+	private static int debugCooldown = 0;
+	private static int lastCandidates = 0;
 	private static boolean enabled = ENABLED_BY_DEFAULT;
 
 	private AimAssist() {}
@@ -70,13 +76,23 @@ final class AimAssist {
 					Component.translatable(enabled ? "shieldbreaker.aim_on" : "shieldbreaker.aim_off"), true);
 		}
 
+		if (debugCooldown > 0) debugCooldown--;
 		if (!enabled || mc.screen != null || player.isSpectator() || !player.isAlive()) return;
-		if (SINGLEPLAYER_ONLY && !mc.hasSingleplayerServer()) return;
+		if (SINGLEPLAYER_ONLY && !mc.hasSingleplayerServer()) {
+			debug(player, "tylko singleplayer");
+			return;
+		}
 		if (ONLY_WHILE_ATTACKING && !mc.options.keyAttack.isDown()) return;
-		if (ONLY_WITH_SWORD && !player.getMainHandItem().is(ItemTags.SWORDS)) return;
+		if (ONLY_WITH_SWORD && !player.getMainHandItem().is(ItemTags.SWORDS)) {
+			debug(player, "to nie miecz: " + BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem()));
+			return;
+		}
 
 		LivingEntity target = findTarget(mc, player);
-		if (target == null) return;
+		if (target == null) {
+			debug(player, "brak celu (istot w poblizu: " + lastCandidates + ", zasieg " + RANGE + ", stozek " + FOV_DEGREES + ")");
+			return;
+		}
 
 		Vec3 eye = player.getEyePosition();
 		Vec3 aim = new Vec3(target.getX(), target.getY(0.65), target.getZ());
@@ -94,8 +110,16 @@ final class AimAssist {
 		float stepYaw = Mth.clamp(deltaYaw * STRENGTH, -MAX_STEP_DEGREES, MAX_STEP_DEGREES);
 		float stepPitch = Mth.clamp(deltaPitch * STRENGTH, -MAX_STEP_DEGREES, MAX_STEP_DEGREES);
 
+		debug(player, "naprowadzam na " + target.getName().getString()
+				+ " dYaw=" + Math.round(deltaYaw) + " dPitch=" + Math.round(deltaPitch));
 		player.setYRot(player.getYRot() + stepYaw);
 		player.setXRot(Mth.clamp(player.getXRot() + stepPitch, -90f, 90f));
+	}
+
+	private static void debug(LocalPlayer player, String msg) {
+		if (!DEBUG || debugCooldown > 0) return;
+		debugCooldown = 10;
+		player.displayClientMessage(Component.literal("[aim] " + msg), true);
 	}
 
 	/** Zwraca cel najbliższy celownikowi (najmniejszy kąt) w stożku FOV_DEGREES. */
@@ -105,6 +129,7 @@ final class AimAssist {
 				player.getBoundingBox().inflate(RANGE),
 				e -> e != player && e.isAlive() && !e.isSpectator() && e.isAttackable());
 
+		lastCandidates = candidates.size();
 		Vec3 eye = player.getEyePosition();
 		Vec3 look = player.getViewVector(1.0F);
 
