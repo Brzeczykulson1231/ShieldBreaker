@@ -9,7 +9,7 @@ Domyślny klawisz włączania/wyłączania: **B** (zmienisz w *Opcje → Sterowa
 
 ## Budowanie .jar
 
-Potrzebujesz **Javy 21** (lub nowszej), np. Temurin 21 z adoptium.net.
+Potrzebujesz **Javy 25** (lub nowszej), np. Temurin 25 z adoptium.net.
 
 ```
 # Windows
