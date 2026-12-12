@@ -1,0 +1,7 @@
+{
+	"key.category.shieldbreaker.main": "Shield Breaker",
+	"key.shieldbreaker.toggle": "Toggle auto shield breaker",
+	"shieldbreaker.on": "§aShield breaker: ON",
+	"shieldbreaker.off": "§cShield breaker: OFF",
+	"shieldbreaker.no_axe": "§eNo axe in your hotbar!"
+}
